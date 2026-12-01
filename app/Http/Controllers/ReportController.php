@@ -103,4 +103,25 @@ class ReportController extends Controller
             abort(403, 'У вас нет прав на удалеие этой записи');
         }
     }
+
+    public function statusUpdate(Request $request, Report $report) {
+        if ($report->status->name === 'новое') {
+            $request -> validate([
+            'status_id' => 'required|exists:statuses,id',
+            ]);
+            $report->update($request->only(['status_id']));
+            return redirect()->back();
+        }
+        else {
+            abort(403, 'Вы можете изменять только новые заявления');
+        }
+    
+        /*
+        $request -> validate([
+            'status_id' => 'required|exists:statuses,id',
+        ]);
+        $report->update($request->only(['status_id']));
+        return redirect()->back();
+        */
+    }
 }
